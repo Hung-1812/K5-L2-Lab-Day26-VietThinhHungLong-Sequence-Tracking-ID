@@ -34,9 +34,11 @@ Lần ghép bằng `tools/ghep.py` trên các tệp hiện có cho 0 dòng ở c
 
 Phần này cần nhóm xác nhận từ thảo luận thực tế. Dưới đây là ba ca nghi vấn do rà soát số đo trên file (chưa phải kết luận của nhóm, cần mở lại CVAT hoặc điểm LiDAR để chốt):
 
-1. **`gid` 19 (Pedestrian, frame 17–24):** tâm hộp ở x tới 52,4 m, vượt giới hạn gán 40 m của `GUIDELINE.md`; cao độ z 1,6–2,0 m. Cần quyết định giữ hay bỏ và ghi vào `QUYET_DINH.md`.
-2. **`gid` 8 (Truck, frame 0–24):** hộp dài khoảng 11,5 m, tâm hộp đi tới x = 50 m ở các frame cuối nên phần đầu xe vượt 40 m. Cần chốt cách áp dụng giới hạn 40 m cho vật dài.
-3. **`gid` 15 và `gid` 2 (Pedestrian):** đáy hộp `gid` 15 cao hơn mặt đất cục bộ 0,4–0,74 m ở frame 6–9 và 16–18; hộp `gid` 2 ở frame 5 không chứa điểm LiDAR nào; hộp `gid` 13 chỉ chứa 2 và 9 điểm ở frame 4 và 7 (dưới ngưỡng 10 điểm).
+1. **Người đi bộ đi theo nhóm cạnh `gid` 9 (frame 12–24):** ảnh camera thấy 3 người đi cùng nhau, nhưng chỉ có 1 Track (`gid` 9); điểm LiDAR cho thấy 3 cụm cách nhau khoảng 0,75 m. Cần quyết định gán riêng từng người và cấp `gid` mới.
+2. **`gid` 4 và `gid` 5 (xe đỗ):** hướng của `gid` 4 ngược 180° so với ảnh camera, và hai hộp đè lên nhau khoảng 0,5 m ở cả 19 frame.
+3. **Vật dài, vật xa, lớp Van/Car:** `gid` 8 là xe buýt nhưng guideline không có lớp Bus (đang gán Truck); `gid` 14 có thể là Van (nóc ~2,0 m, hộp cao 1,7 m); `gid` 19 chưa chắc là người hay cột. Cần ghi quyết định vào `QUYET_DINH.md`.
+
+Ba ca trên do rà soát file và ảnh, chưa phải kết luận nhóm đã thống nhất; nhóm cần xác nhận và sửa trên CVAT.
 
 ## 5. Tổng hợp đóng góp
 
@@ -44,6 +46,6 @@ Chi tiết đóng góp của từng thành viên nằm trong [TEAM.md](../../TEA
 
 ## 6. Nếu làm lại (đề xuất bổ sung guideline)
 
-- Nêu rõ giới hạn 40 m tính theo tâm hộp hay theo mép gần nhất, đặc biệt với xe dài như Truck.
+- Nêu rõ giới hạn 40 m tính từ xe ghi hình (dữ liệu dùng tọa độ cố định, xe chạy tới ~19 m) và theo tâm hay mép hộp.
 - Nêu quy ước về cao độ đáy hộp khi mặt đường dốc, để tránh hộp lơ lửng hoặc ăn xuống đất.
 - Chốt kích thước chuẩn cho Pedestrian (các hộp hiện dao động rộng–dài 0,55–0,85 m) trước khi chia khúc.
