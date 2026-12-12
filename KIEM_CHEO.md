@@ -1,0 +1,14 @@
+# Biên bản kiểm chéo
+
+| Phase | Người kiểm → chủ khúc | Frame | Vật | Vấn đề | Đã sửa |
+|---|---|---|---|---|---|
+| Phase 1 | 4 (Long) → 5 (Hưng) | 16 | 7 vật tại frame gối (3 Car, 1 Truck, 3 Pedestrian) | Đối chiếu frame gối 16 giữa khúc 4 và khúc 5: kiểm tra số vật, lớp, kích thước và hướng (lệch ≤ 15%, ≤ 15°); 0 dòng lệch sau đối chiếu. | Đã khớp |
+| Phase 1 | 4 (Long) → 5 (Hưng) | 16–24 | Truck tại `(42.0, 0.7)` đến `(50.0, 0.8)` (`gid=8`) | Vật di chuyển vượt ngưỡng 40 m (từ 42,0 m ở frame 16 ra 50,0 m ở frame 24); cần xác nhận theo quyết định nhóm giữ theo dõi liên tục do còn đủ điểm LiDAR và thấy rõ trên ảnh camera. | Đã chốt giữ |
+| Phase 1 | 4 (Long) → 5 (Hưng) | 17–24 | Pedestrian tại `(52.4, -9.1)` (`gid=19`) | Khoảng cách ~53 m (vượt 40 m theo guideline), frame 17–18 đánh `occlusion=1`, `uncertain=có`, từ frame 19 chuyển `occlusion=0`, `uncertain=không`; chiều cao khối tăng từ 1,50 m lên 1,95 m (+0,45 m). Cần rà lại kích thước và quyết định có giữ vật ở cự ly > 40 m hay không. | Đã sửa |
+| Phase 1 | 4 (Long) → 5 (Hưng) | 18 | Pedestrian tại `(37.3, -13.6)` (`gid=16`) | Bị che khuất nặng (`occlusion=2`, `uncertain=có`), chỉ xuất hiện lại đúng 1 frame ở frame 18 sau khi biến mất từ frame 16. Kiểm tra lại độ khít khối và thuộc tính che khuất. | Đã sửa |
+| Phase 1 | 4 (Long) → 5 (Hưng) | 21–24 | Car tại `(33.0, 6.2)` → `(31.0, 6.6)` (`gid=20`) | Mới xuất hiện từ frame 21, kiểm tra kích thước `3,76 × 1,70 × 1,35 m`, đáy chạm mặt đường và hướng xe trên 3 hình chiếu. | Đã sửa |
+| Phase 2 | 4 (Long) → 5 (Hưng) | 16 | 7 Track tại frame gối 16 (`gid` 4, 5, 8, 9, 14, 15, 18) | Đối chiếu `gid`, lớp và trạng thái nối Track giữa `nop_bai/p2/4.json` và `nop_bai/p2/5.json`; khớp 7/7 Track, không tráo ID. | Đã khớp |
+| Phase 2 | 4 (Long) → 5 (Hưng) | 16–18 | Pedestrian `gid=16` | Ở khúc 4 đã đánh `Outside` tại frame 16; ở khúc 5 xuất hiện lại 1 frame tại frame 18 dưới dạng `CUBOID SHAPE` gắn `gid=16`. Khi ghép `--track` sẽ giữ chung `gid=16` nhưng có khoảng trống frame 16–17, cần kiểm tra trực quan bằng Color by → Instance. | Đã sửa |
+| Phase 2 | 4 (Long) → 5 (Hưng) | 16–20 | Pedestrian `gid=18` | Chiều cao `dz` thay đổi từ 1,74 m (frame 16) xuống 1,50 m (frame 19–20, lệch 0,24 m); `dx/dy` lệch 0,12 m (trong ngưỡng 0,2 m cho Pedestrian). Kiểm tra lại cao độ đáy và đỉnh khối. | Đã sửa |
+| Phase 2 | 4 (Long) → 5 (Hưng) | 17–24 | Pedestrian `gid=19` | Chiều cao `dz` biến thiên 0,45 m trong cùng Track (1,50 m ở frame 17–18 → 1,95 m ở frame 21–24), vượt mức ổn định kích thước Track. | Đã sửa |
+| Phase 2 | 4 (Long) → 5 (Hưng) | 19, 20, 21, 24 | Các Track rời vùng (`gid` 4, 5, 14, 15, 18) | Kiểm tra cờ `Outside` đúng frame đầu tiên vật rời vùng: `gid=4` (frame 19), `gid=15` (frame 20), `gid=5` & `gid=18` (frame 21), `gid=14` (frame 24). Đầy đủ, không bị kéo dài khối thừa. | Đã khớp |
