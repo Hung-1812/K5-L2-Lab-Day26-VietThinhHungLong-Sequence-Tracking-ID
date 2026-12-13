@@ -8,16 +8,17 @@
 
 ## 2. Quy trình phối hợp và hiệu chỉnh
 
-Số điểm bất đồng khi hiệu chỉnh frame 0 và 12 và các quy ước đã chốt chưa được ghi lại trong repo (`QUYET_DINH.md` đang trống). Nhóm cần bổ sung từ ghi chép buổi học trước khi nộp; không có số liệu thay thế.
+Các quy ước chốt của nhóm về phân lớp xe buýt (`gid=8` → `Truck`), cụm người đi bộ (`gid=9`), vật vượt ngưỡng 40 m (`gid=8`, `gid=19`) và ngưỡng khớp frame gối đã được ghi nhận trong [QUYET_DINH.md](../../QUYET_DINH.md). Biên bản kiểm chéo vòng tròn (4 → 5 và 5 → 1) được lưu đầy đủ tại [KIEM_CHEO.md](../../KIEM_CHEO.md).
 
 Kết quả kỹ thuật hiện có:
 
 | Hạng mục | Số liệu đo từ file nộp |
 |---|---|
-| Phase 1, cuboid mỗi khúc (1→5) | 53 / 63 / 53 / 51 / 56 |
-| Phase 1, ghép nhóm (`nop_bai/p1/nhom.json`) | 234 cuboid |
-| Phase 2, đối tượng có `gid` mỗi khúc (1→5) | 14 / 15 / 13 / 11 / 10 |
-| Phase 2, ghép nhóm (`nop_bai/p2/nhom.json`) | 20 Track, `gid` 1–20 |
+| Phase 1, cuboid mỗi khúc (1→5) | 53 / 63 / 53 / 51 / 75 |
+| Phase 1, ghép nhóm (`nop_bai/p1/nhom.json`) | 253 cuboid |
+| Phase 2, đối tượng có `gid` mỗi khúc (1→5) | 14 / 15 / 13 / 11 / 12 |
+| Phase 2, ghép nhóm (`nop_bai/p2/nhom.json`) | 22 Track (`gid` 1–18, 20–23; `gid=19` đã loại do xác minh là cột) |
+| Kiểm tra 4 frame gối (`3`, `7`, `11`, `16`) | Khớp 14/14, 11/11, 10/10, 7/7; lệch tâm `0,000 m`, kích thước `0,0%`, hướng `0,0°` |
 
 Khúc frame của 5 tệp cá nhân đúng bảng nhóm 5 người trong `PHOI_HOP.md` (0–3, 3–7, 7–11, 11–16, 16–24).
 

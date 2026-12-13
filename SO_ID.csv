@@ -17,5 +17,7 @@ gid,lop,mo_ta,frame_dau,frame_cuoi,nguoi_cap
 16,Pedestrian,"xuat hien dau tai x=37.9 m y=-14.5 m (toa do LiDAR, frame 8)",8,18,3
 17,Pedestrian,"xuat hien dau tai x=22.3 m y=-9.1 m (toa do LiDAR, frame 10)",10,12,3
 18,Pedestrian,"xuat hien dau tai x=35.1 m y=15.3 m (toa do LiDAR, frame 15)",15,20,4
-19,Pedestrian,"xuat hien dau tai x=52.4 m y=-9.1 m (toa do LiDAR, frame 17)",17,24,5
-20,Car,"xuat hien dau tai x=33.0 m y=6.2 m (toa do LiDAR, frame 21)",21,24,5
+20,Car,"xuat hien dau tai x=33.8 m y=6.3 m (bi che f17-20, ro f21-24)",17,24,5
+21,Pedestrian,"nguoi di bo ben phai canh gid 9 (x=30.1 m y=-4.8 m, frame 17)",17,24,5
+22,Pedestrian,"nguoi di bo ben trai canh gid 9 (x=29.9 m y=-3.3 m, frame 17)",17,24,5
+23,Car,"xe do mau toi tai x=38.2 m y=6.4 m (frame 19)",19,24,5
