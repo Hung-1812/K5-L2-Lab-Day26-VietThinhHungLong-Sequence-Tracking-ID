@@ -8,7 +8,7 @@
 
 ## 2. Quy trình phối hợp và hiệu chỉnh
 
-Các quy ước chốt của nhóm về phân lớp xe buýt (`gid=8` → `Truck`), cụm người đi bộ (`gid=9`), vật vượt ngưỡng 40 m (`gid=8`, `gid=19`) và ngưỡng khớp frame gối đã được ghi nhận trong [QUYET_DINH.md](../../QUYET_DINH.md). Biên bản kiểm chéo vòng tròn (4 → 5 và 5 → 1) được lưu đầy đủ tại [KIEM_CHEO.md](../../KIEM_CHEO.md).
+Các quy ước chốt của nhóm về phân lớp xe buýt (`gid=8` → `Truck`), cụm người đi bộ (`gid=9`), vật vượt ngưỡng 40 m (`gid=8`, `gid=19`) và ngưỡng khớp frame gối đã được ghi nhận trong [QUYET_DINH.md](../../QUYET_DINH.md). Biên bản kiểm chéo vòng tròn (đủ 5 cặp 1 → 2 … 5 → 1; ba cặp 1 → 2, 2 → 3, 3 → 4 đối chiếu frame gối, khớp hoàn toàn) được lưu tại [KIEM_CHEO.md](../../KIEM_CHEO.md).
 
 Kết quả kỹ thuật hiện có:
 
@@ -24,22 +24,25 @@ Khúc frame của 5 tệp cá nhân đúng bảng nhóm 5 người trong `PHOI_H
 
 ## 3. Số liệu bất đồng trước và sau xử lý
 
-Lần ghép bằng `tools/ghep.py` trên các tệp hiện có cho 0 dòng ở cả hai phase. Lần ghép đầu tiên của nhóm (trước kiểm chéo) không có bản lưu trong repo, nên cột "ban đầu" chưa có số đo.
+"Trước" là ghép các bản gốc `nop_bai/p<k>/goc/1..5.json` (trạng thái trước kiểm chéo); "sau" là ghép `nop_bai/p<k>/1..5.json`. Cả hai đều chạy bằng `tools/ghep.py` (lệnh ở cuối mục).
 
-| Phase | Số dòng bất đồng ban đầu | Số dòng sau khi xử lý | Loại lỗi gặp nhiều nhất |
-|---|---:|---:|---|
-| Phase 1 (`khac_biet_p1.csv`) | chưa có bản ghi | 0 | chưa có bản ghi |
-| Phase 2 (`khac_biet_p2.csv`) | chưa có bản ghi | 0 | chưa có bản ghi |
+| Phase | Dòng `khac_biet` trước | Dòng `khac_biet` sau | Khối / Track trước → sau | Thay đổi sau kiểm chéo |
+|---|---:|---:|---|---|
+| Phase 1 | 0 | 0 | 234 → 253 cuboid | Chỉ khúc 5 (16–24): +27 khối thiếu (2 Pedestrian cạnh `gid=9`, 1 Car đỗ `(38.2, 6.4)`, `gid=16` f17, `gid=20` f17–20), −8 khối `gid=19` (cột), đặt lại 2 khối `gid=14` f22–23 |
+| Phase 2 | 0 | 0 | 20 → 22 Track | Thêm `gid=21`, `22`, `23`; bỏ `gid=19`; `gid=20` kéo về f17 |
+
+Loại lỗi gặp nhiều nhất: **thiếu vật** trong khúc 5 (27/37 khối thay đổi). `khac_biet_*.csv` chỉ so các frame gối, nên báo 0 dòng cả trước lẫn sau: 4 frame gối đã khớp ngay từ bản gốc. Các lỗi trên do kiểm chéo 4 → 5 phát hiện, không do công cụ ghép (chi tiết trong `KIEM_CHEO.md`). Khúc 1–4: bản gốc trùng bản sau, không có sửa.
+
+```bash
+python3 tools/ghep.py nop_bai/p1/goc/{1,2,3,4,5}.json --goc cvat/d26_nhom_backup.zip --ra /tmp/goc_p1.zip --bao-cao /tmp/goc_kb_p1.csv
+python3 tools/ghep.py nop_bai/p2/goc/{1,2,3,4,5}.json --goc cvat/d26_nhom_backup.zip --ra /tmp/goc_p2.zip --bao-cao /tmp/goc_kb_p2.csv --track
+```
 
 ## 4. Ba ca khó nhất
 
-Phần này cần nhóm xác nhận từ thảo luận thực tế. Dưới đây là ba ca nghi vấn do rà soát số đo trên file (chưa phải kết luận của nhóm, cần mở lại CVAT hoặc điểm LiDAR để chốt):
-
-1. **Người đi bộ đi theo nhóm cạnh `gid` 9 (frame 12–24):** ảnh camera thấy 3 người đi cùng nhau, nhưng chỉ có 1 Track (`gid` 9); điểm LiDAR cho thấy 3 cụm cách nhau khoảng 0,75 m. Cần quyết định gán riêng từng người và cấp `gid` mới.
-2. **`gid` 4 và `gid` 5 (xe đỗ):** hướng của `gid` 4 ngược 180° so với ảnh camera, và hai hộp đè lên nhau khoảng 0,5 m ở cả 19 frame.
-3. **Vật dài, vật xa, lớp Van/Car:** `gid` 8 là xe buýt nhưng guideline không có lớp Bus (đang gán Truck); `gid` 14 có thể là Van (nóc ~2,0 m, hộp cao 1,7 m); `gid` 19 chưa chắc là người hay cột. Cần ghi quyết định vào `QUYET_DINH.md`.
-
-Ba ca trên do rà soát file và ảnh, chưa phải kết luận nhóm đã thống nhất; nhóm cần xác nhận và sửa trên CVAT.
+1. **Cụm người đi bộ `gid=9` (frame 0–24):** ảnh camera thấy nhiều người đi cùng nhau, điểm LiDAR tách thành các cụm cách nhau khoảng 0,75 m. Nhóm chốt giữ 1 Track `gid=9` để 5 khúc đồng bộ (`QUYET_DINH.md` #2); hai người đi riêng cạnh cụm từ frame 17 được gán thêm `gid=21`, `gid=22` sau kiểm chéo.
+2. **Vật xa và vật nghi ngờ:** `gid=8` (xe buýt, gán `Truck` vì không có lớp Bus) đi ra quá 40 m nhưng vẫn giữ Track; `gid=19` tại ~53 m được xác định là cột và đã xóa (`QUYET_DINH.md` #1, #3).
+3. **Hai xe đỗ `gid=4` và `gid=5`:** hai hộp chồng mép khoảng 0,5 m; hướng `gid=4` (`rz` ≈ 0,06 rad) có thể ngược 180° so với ảnh camera. Lần kiểm chéo 5 → 1 giữ nguyên để 5 khúc thống nhất. **Rủi ro còn mở:** nếu hướng thực sự ngược thì C1 sẽ bị trừ ở tiêu chí hướng (≤ 15°); nhóm cần mở CVAT đối chiếu ảnh camera trước khi nộp.
 
 ## 5. Tổng hợp đóng góp
 
