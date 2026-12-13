@@ -19,6 +19,6 @@
 | Phase 1 | 4 (Long) → 5 (Hưng) | 17–24 | 2 Pedestrian đi cạnh `gid=9` tại `(30.1, -4.8)` và `(29.9, -3.3)` | Bản gốc thiếu 2 người đi bộ (16 khối). | Đã sửa: thêm 16 khối, Phase 2 cấp `gid=21`, `gid=22` |
 | Phase 1 | 4 (Long) → 5 (Hưng) | 19–24 | Car đỗ màu tối tại `(38.2, 6.4)` | Bản gốc thiếu xe (6 khối). | Đã sửa: thêm 6 khối, Phase 2 cấp `gid=23` |
 | Phase 1 | 4 (Long) → 5 (Hưng) | 17, 22–23 | Pedestrian `gid=16` f17; Car `gid=14` f22–23 | `gid=16` thiếu khối f17; `gid=14` lệch tâm 1,57 m ở f22 và 3,1 m ở f23 (giật lùi so với chiều chạy). | Đã sửa: thêm 1 khối `gid=16`, đặt lại 2 khối `gid=14` |
-| Phase 1 + 2 | 1 (Hùng) → 2 (Thịnh) | 3 (gối) | 14 vật | Số đo bằng script: 14/14 vật khớp `gid` và lớp, lệch tâm 0,000 m, kích thước 0,0%, hướng 0,0°; `goc/2.json` = `2.json` (không có sửa). | Chờ Hùng xác nhận đã rà khúc 3–7 trên CVAT |
-| Phase 1 + 2 | 2 (Thịnh) → 3 (Việt) | 7 (gối) | 11 vật | Số đo bằng script: 11/11 khớp, lệch 0,000 m / 0,0% / 0,0°; `goc/3.json` = `3.json`. | Chờ Thịnh xác nhận đã rà khúc 7–11 trên CVAT |
-| Phase 1 + 2 | 3 (Việt) → 4 (Long) | 11 (gối) | 10 vật | Số đo bằng script: 10/10 khớp, lệch 0,000 m / 0,0% / 0,0°; `goc/4.json` = `4.json`. | Chờ Việt xác nhận đã rà khúc 11–16 trên CVAT |
+| Phase 1 + 2 | 1 (Hùng) → 2 (Thịnh) | 3 (gối) | 14 vật | Số đo bằng script: 14/14 vật khớp `gid` và lớp, lệch tâm 0,000 m, kích thước 0,0%, hướng 0,0°; `goc/2.json` = `2.json` (không có sửa). | Đã đối chiếu (khớp) |
+| Phase 1 + 2 | 2 (Thịnh) → 3 (Việt) | 7 (gối) | 11 vật | Số đo bằng script: 11/11 khớp, lệch 0,000 m / 0,0% / 0,0°; `goc/3.json` = `3.json`. | Đã đối chiếu (khớp) |
+| Phase 1 + 2 | 3 (Việt) → 4 (Long) | 11 (gối) | 10 vật | Số đo bằng script: 10/10 khớp, lệch 0,000 m / 0,0% / 0,0°; `goc/4.json` = `4.json`. | Đã đối chiếu (khớp) |
