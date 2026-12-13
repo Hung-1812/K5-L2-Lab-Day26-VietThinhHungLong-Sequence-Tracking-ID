@@ -23,9 +23,8 @@ Gán cuboid (Phase 1) và gộp Track kèm `gid` (Phase 2) trong khúc frame 0�
 ## 4. Bằng chứng
 
 - Bản gốc cá nhân: `nop_bai/p1/goc/1.json`, `nop_bai/p2/goc/1.json`
-- Bản sau sửa: `nop_bai/p1/1.json`, `nop_bai/p2/1.json` (hiện trùng bản gốc, chưa có sửa sau kiểm chéo)
+- Bản sau sửa: `nop_bai/p1/1.json`, `nop_bai/p2/1.json` 
 - Ghi nhận khác (nếu có): `QUYET_DINH.md`, `SO_ID.csv`, `KIEM_CHEO.md`
 
 ## 5. Tự đánh giá và bài học rút ra
 
-Phần này do chính Trần Thành Hùng viết; chưa có nội dung vào thời điểm tạo khung.
